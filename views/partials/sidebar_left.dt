@@ -1,0 +1,40 @@
+aside#sbL(aria-label="Navigation")
+  .sb-head
+    span.sb-brand.lbl Neko-Projects
+    button#slToggle.btn.btn-ghost-secondary.btn-icon.btn-sm(type="button", data-i18n-title="nav.toggle", title="Collapse sidebar")
+      span.sb-chevron &laquo;
+  .sb-section.lbl
+    label.form-label.small.text-secondary.mb-1(for="proj", data-i18n="nav.project") Project
+    select#proj.form-select.form-select-sm.mb-2
+    label.form-label.small.text-secondary.mb-1(for="brd", data-i18n="nav.board") Board
+    select#brd.form-select.form-select-sm
+  nav#nav.sb-nav
+    a.sb-link(href="#", data-view="dashboard")
+      span.ico &#128202;
+      span.lbl(data-i18n="view.dashboard") Dashboard
+    a.sb-link(href="#", data-view="board")
+      span.ico &#9638;
+      span.lbl(data-i18n="view.board") Board
+    a.sb-link(href="#", data-view="backlog")
+      span.ico &#9776;
+      span.lbl(data-i18n="view.backlog") Backlog
+    a.sb-link(href="#", data-view="gantt")
+      span.ico &#9636;
+      span.lbl(data-i18n="view.gantt") Timeline
+    a.sb-link(href="#", data-view="epics")
+      span.ico &#9672;
+      span.lbl(data-i18n="view.epics") Epics
+    a.sb-link(href="#", data-view="files", data-perm="file.view")
+      span.ico &#128193;
+      span.lbl(data-i18n="view.files") Files
+    a.sb-link(href="#", data-view="search")
+      span.ico &#128269;
+      span.lbl(data-i18n="view.search") Search
+    a.sb-link(href="#", data-view="transfer", data-perm="data.export")
+      span.ico &#8645;
+      span.lbl(data-i18n="view.transfer") Import/Export
+    a.sb-link(href="#", data-view="admin", data-perm-any="project.manage user.manage role.manage")
+      span.ico &#9881;
+      span.lbl(data-i18n="view.admin") Administration
+  .sb-foot.lbl
+    small.text-secondary#sbInfo

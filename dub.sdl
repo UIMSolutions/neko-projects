@@ -1,0 +1,29 @@
+name "neko-projects"
+description "neko-projects – project and issue tracking: vibe.d backend (clean hexagonal architecture), tabler.io frontend, webview desktop window"
+license "proprietary"
+dependency "vibe-d" version="~>0.10.7"
+dependency "d2sqlite3" version="~>1.0"
+subConfiguration "d2sqlite3" "all-included"
+versions "VibeManualMain"
+targetType "executable"
+sourcePaths "source"
+importPaths "source"
+stringImportPaths "views"
+
+// Desktop window (default): dub run
+configuration "desktop" {
+    libs "webview"
+}
+
+// Headless server (container, service): dub build -b release -c server
+configuration "server" {
+    versions "Headless"
+    dflags-ldc "-link-defaultlib-shared=false"
+}
+
+// Unit tests: dub test -c unittest
+configuration "unittest" {
+    versions "Headless"
+    sourcePaths "tests"
+    importPaths "tests"
+}

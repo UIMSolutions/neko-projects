@@ -1,0 +1,18 @@
+header.navbar.d-print-none.border-bottom
+  .container-fluid.gap-2.flex-nowrap
+    button#slMobile.btn.btn-icon.d-lg-none(type="button", data-i18n-title="nav.menu", title="Menu") &#9776;
+    #sbox.position-relative.flex-fill(style="max-width:420px")
+      input#q.form-control(data-i18n-placeholder="header.search", placeholder="Search … ( / )", autocomplete="off")
+      #sres.list-group.position-absolute.w-100.shadow(style="display:none;z-index:1050;max-height:60vh;overflow:auto")
+    .ms-auto.d-flex.align-items-center.gap-2
+      button#new.btn.btn-primary(data-perm="issue.create", data-i18n="header.newIssue") + Issue
+      button#printBtn.btn.btn-icon(data-i18n-title="header.print", title="Print current view") &#128424;
+      button.btn.btn-icon(data-bs-toggle="modal", data-bs-target="#help", data-i18n-title="header.help", title="Help") ?
+      select.form-select.w-auto.js-lang(title="Language")
+        option(value="en") EN
+        option(value="de") DE
+      button#who.btn.btn-link.text-secondary.p-0(data-i18n-title="header.changePw", title="Change password")
+      button#logout.btn.btn-outline-secondary(data-i18n="header.logout") Sign out
+      button#srToggle.btn.btn-icon.position-relative(type="button", data-i18n-title="side.toggle", title="Toggle side panel")
+        span &#128276;
+        span#badge.badge.bg-red.text-white.position-absolute.top-0.start-100.translate-middle(style="display:none")

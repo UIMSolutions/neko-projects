@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  include partials/login
+  #app(style="display:none")
+    include partials/sidebar_left
+    #mainCol
+      include partials/header
+      .page-body.my-3
+        .container-fluid
+          #flash.alert.alert-danger(style="display:none")
+          include partials/filterbar
+          #main
+    include partials/sidebar_right
+  #sbBackdrop
+  include partials/dialogs
+  #printArea

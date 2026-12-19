@@ -1,0 +1,21 @@
+doctype html
+html(lang=lang)
+  head
+    meta(charset="utf-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1")
+    title Neko-Projects
+    //- Tabler locally (public/vendor/, see README), CDN fallback otherwise
+    link#tablerCss(rel="stylesheet", href="vendor/tabler.min.css", onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta21/dist/css/tabler.min.css'")
+    link(rel="stylesheet", href="css/app.css")
+    script.
+      (function(){var d=document.documentElement,s=localStorage;
+        if(s.getItem("sl")==="1")d.classList.add("sl-collapsed");
+        if(s.getItem("sr")==="1"||(s.getItem("sr")===null&&innerWidth<1200))d.classList.add("sr-collapsed");
+        var l=s.getItem("lang");if(l)d.lang=l;})();
+  body
+    block content
+    script(src="vendor/tabler.min.js")
+    script.
+      window.bootstrap||document.write('<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta21/dist/js/tabler.min.js"><\/script>')
+    script(src="js/i18n.js")
+    script(src="js/app.js")

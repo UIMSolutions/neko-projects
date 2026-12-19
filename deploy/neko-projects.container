@@ -1,0 +1,25 @@
+# Podman Quadlet (rootless):
+#   cp deploy/neko-projects.container ~/.config/containers/systemd/
+#   podman build -t localhost/neko-projects:latest .
+#   systemctl --user daemon-reload && systemctl --user start neko-projects
+#   journalctl --user -u neko-projects | grep -i passwort     # erstes Admin-Passwort
+[Unit]
+Description=Neko-Projects
+After=network-online.target
+
+[Container]
+Image=localhost/neko-projects:latest
+ContainerName=neko-projects
+PublishPort=127.0.0.1:8080:8080
+Volume=neko-data:/data
+Environment=NEKO_SECURE_COOKIE=0
+ReadOnly=true
+Tmpfs=/tmp
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+{
+  "server":   { "port": 8080, "bind": "127.0.0.1", "secureCookie": false, "maxRequestMB": 64 },
+  "database": { "path": "neko-projects.db" },
+  "web":      { "publicDir": "public", "defaultLanguage": "en" },
+  "storage":  { "driver": "filesystem", "path": "data/files", "maxUploadMB": 25 },
+  "exports":  { "path": "exports" },
+  "log":      { "level": "info" }
+}

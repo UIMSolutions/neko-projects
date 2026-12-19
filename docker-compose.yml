@@ -1,0 +1,22 @@
+# docker compose up -d --build   (oder: podman-compose up -d --build)
+# Erstes Admin-Passwort: docker compose logs neko
+services:
+  neko:
+    build: .
+    image: neko-projects:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"     # nur lokal; für Zugriff von außen einen TLS-Reverse-Proxy davorsetzen
+    environment:
+      NEKO_SECURE_COOKIE: "0"     # hinter HTTPS-Proxy auf "1" setzen
+    volumes:
+      - neko-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  neko-data:

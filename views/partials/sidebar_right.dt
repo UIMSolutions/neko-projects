@@ -1,0 +1,16 @@
+aside#sbR(aria-label="Side panel")
+  .sb-head
+    ul.nav.nav-pills.nav-sm.flex-fill#srTabs
+      li.nav-item
+        a.nav-link.active(href="#", data-tab="notes")
+          span(data-i18n="side.notifications") Notifications
+          span#badge2.badge.bg-red.text-white.ms-1(style="display:none")
+      li.nav-item
+        a.nav-link(href="#", data-tab="overview", data-i18n="side.overview") Overview
+    button#srClose.btn.btn-ghost-secondary.btn-icon.btn-sm(type="button", data-i18n-title="side.close", title="Close") &times;
+  #srNotes.sr-pane
+    .d-flex.px-3.py-2.border-bottom
+      span.small.text-secondary(data-i18n="side.latest") Latest
+      a#readall.ms-auto.small(href="#", data-i18n="side.readAll") Mark all read
+    #nlist.list-group.list-group-flush
+  #srOverview.sr-pane(style="display:none")

@@ -1,0 +1,18 @@
+#fbar.card.mb-3(style="display:none")
+  .card-body.py-2
+    .row.g-2.align-items-center
+      .col-md-3
+        input#fl_q.form-control.form-control-sm(data-i18n-placeholder="filter.text", placeholder="Filter: text")
+      .col-auto
+        select#fl_type.form-select.form-select-sm
+      .col-auto
+        select#fl_prio.form-select.form-select-sm
+      .col-auto
+        select#fl_status.form-select.form-select-sm
+      .col-auto
+        select#fl_ass.form-select.form-select-sm
+      .col-auto
+        select#fl_epic.form-select.form-select-sm
+      .col-auto
+        button#fl_reset.btn.btn-sm(data-i18n="filter.reset") Reset
+      .col-auto.text-secondary.small#fl_info

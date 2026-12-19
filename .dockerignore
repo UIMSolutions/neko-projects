@@ -1,0 +1,10 @@
+.git
+*.zip
+neko-projects.db*
+exports
+data/files
+.dub
+neko-projects
+.yamlink
+.ui5-tools
+jira.db*

@@ -1,0 +1,139 @@
+//- Issue dialog
+#dlg.modal.modal-blur(tabindex="-1")
+  .modal-dialog.modal-lg
+    .modal-content
+      .modal-header
+        h5#dlgTitle.modal-title Issue
+        button.btn-close(data-bs-dismiss="modal")
+      .modal-body
+        input#f_id(type="hidden")
+        .mb-3
+          label.form-label(for="f_title", data-i18n="issue.title") Title
+          input#f_title.form-control
+        .mb-3
+          label.form-label(for="f_desc", data-i18n="issue.description") Description
+          textarea#f_desc.form-control(rows="3")
+        .row.mb-2
+          .col
+            label.form-label(for="f_type", data-i18n="issue.type") Type
+            select#f_type.form-select
+              option(value="task") task
+          .col
+            label.form-label(for="f_prio", data-i18n="issue.priority") Priority
+            select#f_prio.form-select
+              option low
+              option medium
+              option high
+          .col
+            label.form-label.required(for="f_ass", data-i18n="issue.responsible") Responsible
+            select#f_ass.form-select(required)
+          .col
+            label.form-label(for="f_sprint", data-i18n="issue.sprint") Sprint
+            select#f_sprint.form-select
+          .col
+            label.form-label(for="f_pts", data-i18n="issue.points") Points
+            input#f_pts.form-control(type="number", min="0", max="100")
+        .row.mb-2
+          .col-md-6
+            label.form-label(for="f_epic", data-i18n="issue.epic") Epic
+            select#f_epic.form-select
+          .col-md-3
+            label.form-label(for="f_start", data-i18n="issue.start") Start
+            input#f_start.form-control(type="date")
+          .col-md-3
+            label.form-label(for="f_due", data-i18n="issue.due") Due
+            input#f_due.form-control(type="date")
+        #err.text-danger
+        #abox.mt-3(data-perm="file.view")
+          h4(data-i18n="issue.attachments") Attachments
+          #alist
+          .input-group.mt-2(data-perm="file.upload")
+            input#a_file.form-control(type="file", multiple)
+            button#a_up.btn(data-i18n="files.upload") Upload
+        #lbox.mt-3
+          h4(data-i18n="issue.links") Links
+          #llist
+          .input-group.mt-2(data-perm="link.manage")
+            select#l_type.form-select(style="max-width:220px")
+            select#l_to.form-select
+            button#l_add.btn(data-i18n="issue.link") Link
+        #cbox.mt-3
+          h4(data-i18n="issue.comments") Comments
+          #clist
+          .input-group.mt-2(data-perm="comment.create")
+            input#c_text.form-control(data-i18n-placeholder="issue.commentPh", placeholder="Comment …")
+            button#c_add.btn(data-i18n="issue.send") Send
+      .modal-footer
+        button#del.btn.btn-outline-danger.me-auto(data-perm="issue.delete", data-i18n="common.delete") Delete
+        button#printIssue.btn.btn-outline-secondary(data-i18n="common.print") Print
+        button#save.btn.btn-primary(data-i18n="common.save") Save
+
+//- Edit user (administration)
+#udlg.modal.modal-blur(tabindex="-1")
+  .modal-dialog.modal-lg
+    .modal-content
+      .modal-header
+        h5#udlgTitle.modal-title User
+        button.btn-close(data-bs-dismiss="modal")
+      .modal-body
+        input#u_id(type="hidden")
+        .row.g-2.mb-2
+          .col-md-6
+            label.form-label(for="ue_full", data-i18n="user.fullName") Full name
+            input#ue_full.form-control
+          .col-md-6
+            label.form-label(for="ue_mail", data-i18n="user.email") E-mail
+            input#ue_mail.form-control(type="email")
+        .row.g-2.mb-3.align-items-end
+          .col-md-6
+            label.form-label(for="ue_role", data-i18n="admin.role") Role
+            select#ue_role.form-select
+          .col-md-6
+            label.form-check.form-switch.m-0
+              input#ue_active.form-check-input(type="checkbox")
+              span.form-check-label(data-i18n="user.active") Active (can sign in and be responsible)
+        .mb-3
+          label.form-label(for="ue_pw", data-i18n="admin.newPassword") New password
+          .input-group
+            input#ue_pw.form-control(type="password", autocomplete="new-password", data-i18n-placeholder="admin.pwMin")
+            button#ue_pwset.btn(data-i18n="admin.set") Set
+        h4.mt-3(data-i18n="user.openIssues") Open issues (responsible)
+        #ue_issues.mb-2
+        .input-group(style="max-width:520px")
+          span.input-group-text(data-i18n="user.reassignTo") Reassign all to
+          select#ue_to.form-select
+          button#ue_reassign.btn(data-i18n="user.reassign") Reassign
+        #ue_err.text-danger.mt-2
+      .modal-footer
+        button.btn(data-bs-dismiss="modal", data-i18n="common.close") Close
+        button#ue_save.btn.btn-primary(data-i18n="common.save") Save
+
+//- Change password
+#pwdlg.modal.modal-blur(tabindex="-1")
+  .modal-dialog.modal-sm
+    .modal-content
+      .modal-header
+        h5.modal-title(data-i18n="pw.title") Change password
+        button.btn-close(data-bs-dismiss="modal")
+      .modal-body
+        .mb-2
+          label.form-label(for="pw_old", data-i18n="pw.old") Current password
+          input#pw_old.form-control(type="password", autocomplete="current-password")
+        .mb-2
+          label.form-label(for="pw_new", data-i18n="pw.new") New password (min. 8 characters)
+          input#pw_new.form-control(type="password", autocomplete="new-password")
+        .mb-2
+          label.form-label(for="pw_rep", data-i18n="pw.repeat") Repeat
+          input#pw_rep.form-control(type="password", autocomplete="new-password")
+        #pw_err.text-danger
+      .modal-footer
+        button#pw_save.btn.btn-primary(data-i18n="pw.submit") Change
+
+//- Help (content from js/i18n.js)
+#help.modal.modal-blur(tabindex="-1")
+  .modal-dialog.modal-lg
+    .modal-content
+      .modal-header
+        h5.modal-title(data-i18n="help.title") Help
+        button.btn-close(data-bs-dismiss="modal")
+      #helpBody.modal-body

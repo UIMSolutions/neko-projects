@@ -1,0 +1,17 @@
+#login.page.page-center(style="display:none")
+  .container-tight.py-4
+    .card.card-md
+      .card-body
+        .d-flex.align-items-center.mb-4
+          h2.m-0.flex-fill.text-center Neko-Projects
+          select.form-select.form-select-sm.w-auto.js-lang(title="Language")
+            option(value="en") EN
+            option(value="de") DE
+        .mb-3
+          label.form-label(for="l_name", data-i18n="login.user") User
+          input#l_name.form-control(autocomplete="username")
+        .mb-3
+          label.form-label(for="l_pw", data-i18n="login.password") Password
+          input#l_pw.form-control(type="password", autocomplete="current-password")
+        #l_err.text-danger.mb-2
+        button#l_go.btn.btn-primary.w-100(data-i18n="login.submit") Sign in

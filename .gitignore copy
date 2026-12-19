@@ -1,0 +1,7 @@
+.yamlink/
+neko-projects.db*
+exports/
+data/files/
+.dub/
+neko-projects
+jira.db*
