@@ -15,6 +15,17 @@ void registerWeb(URLRouter r, string publicDir, string defaultLanguage)
         res.headers["Referrer-Policy"] = "same-origin";
         res.render!("index.dt", lang);
     });
+    // Fixed destinations only. Keep the shell, login and API checks at the root.
+    static foreach (app; ["projects", "kanban", "todos", "gantt"])
+    {
+        static foreach (suffix; ["", "/"])
+        {
+            r.get("/apps/" ~ app ~ suffix, (HTTPServerRequest req, HTTPServerResponse res) @safe {
+                res.headers["Cache-Control"] = "no-store";
+                res.redirect("/?start=" ~ app);
+            });
+        }
+    }
     auto fs = new HTTPFileServerSettings;
     fs.maxAge = 0.seconds;
     r.get("*", serveStaticFiles(publicDir ~ "/", fs));

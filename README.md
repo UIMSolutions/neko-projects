@@ -30,6 +30,26 @@ Databases from earlier versions are upgraded in place (new tables `roles`, `atta
 
 **Renamed from jira-vibed:** the old variables `JIRA_*` are still read when the matching `NEKO_*` is not set. If the configured database file does not exist yet but a `jira.db` lies in the same directory, it is renamed (with `-wal`/`-shm`) on start – quit the old program first. JSON exports of jira-vibed can still be imported.
 
+## Application links
+
+Open these paths on the Neko Projects server, with or without a trailing slash.
+
+| Path | View in the selected project |
+| --- | --- |
+| `/apps/projects` | Dashboard |
+| `/apps/kanban` | Board |
+| `/apps/todos` | Backlog with the existing issue filters |
+| `/apps/gantt` | Timeline |
+
+The first three paths match earlier UIM application mounts. Gantt is a new shortcut.
+These links select existing views once after authentication. They keep the saved view
+preference and use normal access checks. The backlog includes the project's issues,
+not just tasks assigned to the signed-in user. No data is imported.
+
+To test the links, build the server with `dub build -c server` and run
+`python3 tests/entry_links.py` with Python Playwright and its Chromium installed (or set `CHROMIUM_PATH` to a Chromium executable).
+The test starts a loopback server with a temporary database and blocks external browser requests.
+
 ## Configuration
 Defaults → `config/default.json` (path: `NEKO_CONFIG`) → environment variables (highest priority).
 

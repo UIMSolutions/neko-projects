@@ -20,6 +20,12 @@ class SqliteStore : ProjectRepository, SprintRepository, IssueRepository, Commen
         db = openDatabase(path);
     }
 
+    /// Release the connection once all consumers have finished.
+    void close()
+    {
+        db.close();
+    }
+
     /// Binds a named parameter; a null D string becomes '' (d2sqlite3 would bind SQL NULL)
     private static void bindv(T)(ref Statement st, string name, T v)
     {
