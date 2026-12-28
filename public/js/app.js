@@ -89,10 +89,30 @@ document.addEventListener("keydown",e=>{
 });
 
 // ---- Start
+// Only fixed, read-only navigation targets. Never use a query value as a view name.
+function entryView(search){
+  const starts=new URLSearchParams(search).getAll("start");
+  if(starts.length!==1)return null;
+  switch(starts[0]){
+    case "projects": return "dashboard";
+    case "kanban": return "board";
+    case "todos": return "backlog";
+    case "gantt": return "gantt";
+    default: return null;
+  }
+}
+let pendingView=entryView(location.search);
 async function boot(){
   try{me=await api("GET","/api/me")}catch(e){return show(true)}
   show(false);$("who").textContent=me.name;
   applyPerms();
+  if(pendingView){
+    view=pendingView;
+    pendingView=null;
+    const url=new URL(location.href);
+    url.searchParams.delete("start");
+    history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+  }
   if(!viewAllowed(view))view="board";
   [projects,boards]=await Promise.all([api("GET","/api/projects"),api("GET","/api/boards")]);
   const saved=+localStorage.getItem("pid");

@@ -22,6 +22,7 @@ private Fixture fixture()
 {
     Fixture f;
     f.store = new SqliteStore(":memory:");
+    scope(failure) f.store.close();
     f.roles = new RoleService(f.store);
     f.roles.ensureBuiltins();
     f.auth = new AuthService(f.store, f.store, new Sha256PasswordHasher);
@@ -35,6 +36,7 @@ private Fixture fixture()
 unittest // built-in roles and permission checks
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     assert(f.roles.can("admin", Permission.roleManage));
     assert(f.roles.can("user", Permission.issueCreate));
     assert(!f.roles.can("user", Permission.userManage));
@@ -47,6 +49,7 @@ unittest // built-in roles and permission checks
 unittest // custom roles: create, validate, in use
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     auto r = f.roles.create("qa", "Testers", ["issue.create", "file.view", "issue.create"]);
     assert(r.permissions == ["file.view", "issue.create"]);
     assertThrown!ValidationException(f.roles.create("QA!", "", []));
@@ -61,6 +64,7 @@ unittest // custom roles: create, validate, in use
 unittest // lockout protection
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     assert(f.auth.ensureAdmin().length > 0);
     assert(f.auth.ensureAdmin() is null);
     User admin;
@@ -74,6 +78,7 @@ unittest // lockout protection
 unittest // file storage: upload, limits, type safety, cascade on issue/project removal
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     auto p = f.projects.createProject(Project(0, "TST", "Test"));
     f.auth.ensureAdmin();
     Issue i;
@@ -104,6 +109,7 @@ unittest // file storage: upload, limits, type safety, cascade on issue/project 
 unittest // translated business errors
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     try { f.projects.createProject(Project(0, "x", "")); assert(false); }
     catch (ValidationException e)
     {
@@ -115,6 +121,7 @@ unittest // translated business errors
 unittest // every issue has exactly one active responsible user
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     f.auth.ensureAdmin();
     auto bob = f.auth.create("bob", "secret123", "user", "Bob Builder", "bob@example.org");
     auto p = f.projects.createProject(Project(0, "RSP", "Resp"));
@@ -149,6 +156,7 @@ unittest // every issue has exactly one active responsible user
 unittest // user profile validation and lockout
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     f.auth.ensureAdmin();
     User admin;
     f.auth.find("admin", admin);
@@ -162,6 +170,7 @@ unittest // user profile validation and lockout
 unittest // planned period (Gantt)
 {
     auto f = fixture();
+    scope(exit) f.store.close();
     f.auth.ensureAdmin();
     auto p = f.projects.createProject(Project(0, "GNT", "Gantt"));
     Issue i;
@@ -184,6 +193,7 @@ unittest // extended issue types: persisted, CSV synonyms (incl. German), transl
 {
     import std.conv : to;
     auto f = fixture();
+    scope(exit) f.store.close();
     f.auth.ensureAdmin();
     auto p = f.projects.createProject(Project(0, "TYP", "Types"));
     foreach (t; allIssueTypes)
