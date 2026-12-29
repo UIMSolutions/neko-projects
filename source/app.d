@@ -106,7 +106,7 @@ void main(string[] args)
     // ---- Presentation (driving adapters)
     auto router = new URLRouter;
     registerApi(router, api);
-    registerWeb(router, cfg.web.publicDir, api.defaultLanguage);
+    registerWeb(router, cfg.web.publicDir, api.defaultLanguage, cfg.web.workspaceOrigin);
 
     auto settings = new HTTPServerSettings;
     settings.port = cfg.server.port;

@@ -1,0 +1,20 @@
+body { margin: 0; color: #172b44; font: 1rem/1.5 system-ui, sans-serif; background: white; }
+nav, li { display: flex; align-items: center; gap: .65rem; }
+nav { flex-wrap: wrap; padding: 1rem; background: #edf4fc; border-radius: .6rem; }
+h1 { margin: 0; font-size: 1.15rem; text-align: center; min-width: 10rem; }
+button { cursor: pointer; border: 1px solid #b2c7dc; padding: .45rem .8rem; font: inherit; color: #164c84; background: white; border-radius: .45rem; }
+button:hover { background: #dceaff; }
+#reload { margin-left: auto; }
+#status { padding: 0 1rem; color: #49627c; }
+section { display: grid; grid-template-columns: 8rem 1fr; border-top: 1px solid #dde5ef; padding: 1rem; }
+time { font-weight: 600; }
+[aria-current] { color: #075fb4; text-decoration: underline; }
+ul { padding: 0; margin: 0; min-width: 0; }
+li { overflow-wrap: anywhere; flex-wrap: wrap; }
+li + li { margin-top: .65rem; }
+li span:last-child { flex: 1 1 10rem; }
+b { font-size: .85rem; }
+.startDate, .dueDate { border-radius: .4rem; width: 4rem; padding: .15rem; text-align: center; font-size: .88rem; }
+.startDate { background: #e0f3f0; color: #00564a; }
+.dueDate { background: #ffecd7; color: #8d4000; }
+@media (max-width: 560px) { section { grid-template-columns: 1fr; gap: .6rem; } }

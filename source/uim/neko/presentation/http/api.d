@@ -157,6 +157,17 @@ void registerApi(URLRouter r, ApiServices s)
         }
         res.writeJsonBody(list);
     }));
+    // Same identity and visibility as /api/me/issues. No arbitrary user or project selection.
+    r.get("/api/me/calendar", f.secured("", (req, res, ref ctx) {
+        struct Entry { string key, title, startDate, dueDate; }
+        Entry[] entries;
+        foreach (issue; s.issues.assignedTo(ctx.user, true))
+            if (issue.startDate.length || issue.dueDate.length)
+                entries ~= Entry(issue.key, issue.title, issue.startDate, issue.dueDate);
+        res.headers["Cache-Control"] = "private, no-store";
+        res.headers["X-Content-Type-Options"] = "nosniff";
+        res.writeJsonBody(entries.length ? serializeToJson(entries) : Json.emptyArray);
+    }));
     r.get("/api/me/issues", f.secured("", (req, res, ref ctx) { res.writeJsonBody(s.issues.assignedTo(ctx.user, true)); }));
 
     // ---- Projects
