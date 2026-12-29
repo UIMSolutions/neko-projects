@@ -2,6 +2,26 @@
 
 Project and issue tracking (Jira-like): **vibe.d 0.10.7** backend (D, clean hexagonal architecture), **tabler.io** frontend rendered from Diet templates, optional **webview** desktop window, **SQLite** persistence and a pluggable **file storage**.
 
+## Personal project calendar
+
+Open `/calendar` after signing in to Projects. The monthly agenda lists the start and due
+dates of open issues assigned to the signed-in Projects user. Use `?lang=de` or `?lang=en`.
+The read-only `GET /api/me/calendar` endpoint checks the current session on every request.
+It returns only key, title, startDate and dueDate. Calendar dates stay in YYYY-MM-DD form.
+There is no cross-origin API access, server-to-server credential or offline copy.
+
+Embedding is disabled by default. To enable the [Workspace calendar](https://github.com/UIMSolutions/neko-workspace#projektkalender)
+set `NEKO_WORKSPACE_ORIGIN=https://workspace.example.org` (or `web.workspaceOrigin` in JSON)
+on Projects. Set `NEKO_PROJECTS_ORIGIN=https://projects.example.org` on Workspace.
+Use separate trusted HTTPS hosts on the same site, secure host-only session cookies
+(`NEKO_SECURE_COOKIE=true` on Projects) and exact origins without a trailing slash.
+Only the calendar page allows that frame ancestor. Preserve its CSP and ensure proxy
+framing rules permit this page only. Keep other pages protected. A Workspace session
+does not authenticate a Projects user. Sign out of both applications on shared devices.
+
+Build the server with `dub build -c server --compiler=ldc2` and run `python3 tests/entry_links.py`
+with Playwright and Chromium. The two-server test lives in Workspace.
+
 ## Features
 - Projects with boards (scrum/kanban), sprints (plan, start, complete), backlog, kanban board with drag & drop
 - Issues with type (story, feature, improvement, task, sub-task, bug, incident, spike, documentation), priority, **responsible user** (mandatory), story points, epic, sprint, start and due date; comments; links (blocks / relates / duplicates)

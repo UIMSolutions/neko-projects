@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neko Projects · Kalender</title>
+  <link rel="stylesheet" href="/css/calendar.css">
+  <script defer src="/js/calendar.js"></script>
+</head>
+<body>
+  <nav>
+    <button id="previous" type="button" aria-label="Vorheriger Monat">‹</button>
+    <h1 id="period"></h1>
+    <button id="next" type="button" aria-label="Nächster Monat">›</button>
+    <button id="today" type="button">Heute</button>
+    <button id="reload" type="button">Aktualisieren</button>
+  </nav>
+  <p id="status" role="status"></p>
+  <main id="days"></main>
+  <noscript>JavaScript erforderlich · JavaScript required</noscript>
+</body>
+</html>

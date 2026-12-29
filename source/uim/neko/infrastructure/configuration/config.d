@@ -40,6 +40,7 @@ struct DatabaseConfig { string path = "neko-projects.db"; }
 
 struct WebConfig
 {
+    string workspaceOrigin;
     string publicDir = "public";
     string defaultLanguage = "en";
 }
@@ -72,6 +73,8 @@ struct AppConfig
         auto file = envVar("CONFIG", "config/default.json");
         if (exists(file)) c.merge(parseJsonString(readText(file)));
         c.applyEnvironment();
+        if (c.web.workspaceOrigin.length && !validCalendarOrigin(c.web.workspaceOrigin))
+            throw new Exception("Invalid NEKO_WORKSPACE_ORIGIN");
         return c;
     }
 
@@ -89,6 +92,7 @@ struct AppConfig
         take(j["server"], "secureCookie", server.secureCookie);
         take(j["server"], "maxRequestMB", server.maxRequestMB);
         take(j["database"], "path", database.path);
+        take(j["web"], "workspaceOrigin", web.workspaceOrigin);
         take(j["web"], "publicDir", web.publicDir);
         take(j["web"], "defaultLanguage", web.defaultLanguage);
         take(j["storage"], "driver", storage.driver);
@@ -112,6 +116,7 @@ struct AppConfig
         env("NEKO_SECURE_COOKIE", server.secureCookie);
         env("NEKO_MAX_REQUEST_MB", server.maxRequestMB);
         env("NEKO_DB", database.path);
+        env("NEKO_WORKSPACE_ORIGIN", web.workspaceOrigin);
         env("NEKO_PUBLIC", web.publicDir);
         env("NEKO_LANG", web.defaultLanguage);
         env("NEKO_STORAGE", storage.driver);
@@ -121,4 +126,42 @@ struct AppConfig
         env("NEKO_LOG_LEVEL", log.level);
         if (server.maxRequestMB < storage.maxUploadMB + 1) server.maxRequestMB = storage.maxUploadMB + 1;
     }
+}
+
+/// A single HTTPS origin. Never interpret a path, wildcard or CSP directive as an origin.
+private bool validCalendarOrigin(string origin) @safe
+{
+    import std.algorithm : startsWith;
+    import std.string : split;
+    if (!origin.startsWith("https://")) return false;
+    auto parts = origin[8 .. $].split(":");
+    if (!parts.length || parts.length > 2 || !parts[0].length || parts[0].length > 253) return false;
+    foreach (label; parts[0].split("."))
+    {
+        if (!label.length || label.length > 63 || label[0] == '-' || label[$-1] == '-') return false;
+        foreach (c; label)
+            if (!(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-'))
+                return false;
+    }
+    if (parts.length == 2)
+    {
+        if (!parts[1].length || parts[1].length > 5) return false;
+        uint port;
+        foreach (c; parts[1])
+        {
+            if (c < '0' || c > '9') return false;
+            port = port * 10 + c - '0';
+        }
+        if (!port || port > 65535) return false;
+    }
+    return true;
+}
+
+unittest
+{
+    assert(validCalendarOrigin("https://host.example:8443"));
+    assert(validCalendarOrigin("https://host.example"));
+    foreach (bad; ["", "http://host", "https://", "https://host/", "https://*.example",
+                   "https://user@host", "https://host:65536", "https://host; script-src *", "https://host\nX:1"])
+        assert(!validCalendarOrigin(bad));
 }

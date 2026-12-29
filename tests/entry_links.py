@@ -21,6 +21,9 @@ def exercise(base, password):
                    if route.request.url.startswith(base + "/") else route.abort())
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        calendar = page.request.get(base + "/calendar")
+        assert calendar.status == 200 and "frame-ancestors 'none'" in calendar.headers["content-security-policy"]
+        assert page.request.get(base + "/api/me/calendar").status == 401
         for key, view in TARGETS.items():
             for suffix in ("", "/"):
                 url = base + "/apps/" + key + suffix
@@ -39,6 +42,11 @@ def exercise(base, password):
         for query in ("?start=admin", "?start=gantt&start=projects", "?start=constructor"):
             page.goto(base + "/" + query)
             expect(page.locator("#nav .active")).to_have_attribute("data-view", "epics")
+        feed = page.request.get(base + "/api/me/calendar")
+        assert feed.status == 200 and "no-store" in feed.headers["cache-control"]
+        assert "access-control-allow-origin" not in feed.headers
+        assert feed.json() and all(set(row) == {"key", "title", "startDate", "dueDate"}
+                                   for row in feed.json())
         assert not errors, errors
         browser.close()
 
